@@ -12,7 +12,10 @@
 		<java.version>17</java.version>
 		<quartz.version>2.3.2</quartz.version>
 		<c3p0.version>0.9.5.5</c3p0.version>
+		<springboot.version>3.1.2</springboot.version>
+		<spring.version>6.0.11</spring.version>
 	</properties>
+	
 	<dependencies>
 
 		<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
@@ -26,14 +29,20 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<version>3.1.2</version>
+			<version>${springboot.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
-			<version>3.1.2</version>
+			<version>${springboot.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context-support</artifactId>
+			<version>${spring.version}</version>
 		</dependency>
 
 		<!-- quartz -->
