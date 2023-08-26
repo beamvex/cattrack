@@ -8,13 +8,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import com.beamvex.cattrack.services.SampleJobService;
+
 @Component
 public class SampleJob implements Job {
 
     Logger logger = LoggerFactory.getLogger(getClass());
 
     @Autowired
-    private SampleJob jobService;
+    private SampleJobService jobService;
 
     public void execute(JobExecutionContext context) throws JobExecutionException {
 

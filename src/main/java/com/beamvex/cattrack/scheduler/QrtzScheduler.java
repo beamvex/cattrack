@@ -6,8 +6,6 @@ import static org.quartz.TriggerBuilder.newTrigger;
 
 import java.io.IOException;
 
-import javax.annotation.PostConstruct;
-
 import org.quartz.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,8 +16,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.scheduling.quartz.SchedulerFactoryBean;
-import org.springframework.scheduling.quartz.SpringBeanJobFactory;
+
+import jakarta.annotation.PostConstruct;
 
 import java.util.Properties;
 
