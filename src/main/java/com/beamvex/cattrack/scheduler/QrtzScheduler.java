@@ -27,63 +27,66 @@ import java.util.Properties;
 @ConditionalOnExpression("'${using.spring.schedulerFactory}'=='false'")
 public class QrtzScheduler {
 
-    Logger logger = LoggerFactory.getLogger(getClass());
+	Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Autowired
-    private ApplicationContext applicationContext;
+	@Autowired
+	private ApplicationContext applicationContext;
 
-    @PostConstruct
-    public void init() {
-        logger.info("Hello world from Quartz...");
-    }
+	@PostConstruct
+	public void init() {
+		logger.info("Hello world from Quartz...");
+	}
 
-    @Bean
-    public SpringBeanJobFactory springBeanJobFactory() {
-    	SpringBeanJobFactory jobFactory = new SpringBeanJobFactory();
-        logger.debug("Configuring Job factory");
+	@Bean
+	public SpringBeanJobFactory springBeanJobFactory() {
+		SpringBeanJobFactory jobFactory = new SpringBeanJobFactory();
+		logger.debug("Configuring Job factory");
 
-        jobFactory.setApplicationContext(applicationContext);
-        return jobFactory;
-    }
+		jobFactory.setApplicationContext(applicationContext);
+		return jobFactory;
+	}
 
-    @Bean
-    public Scheduler scheduler(Trigger trigger, JobDetail job, SchedulerFactoryBean factory) throws SchedulerException {
-        logger.debug("Getting a handle to the Scheduler");
-        Scheduler scheduler = factory.getScheduler();
-        scheduler.scheduleJob(job, trigger);
+	@Bean
+	public Scheduler scheduler(Trigger trigger, JobDetail job, SchedulerFactoryBean factory) throws SchedulerException {
+		logger.debug("Getting a handle to the Scheduler");
+		Scheduler scheduler = factory.getScheduler();
+		scheduler.scheduleJob(job, trigger);
 
-        logger.debug("Starting Scheduler threads");
-        scheduler.start();
-        return scheduler;
-    }
+		logger.debug("Starting Scheduler threads");
+		scheduler.start();
+		return scheduler;
+	}
 
-    @Bean
-    public SchedulerFactoryBean schedulerFactoryBean() throws IOException {
-        SchedulerFactoryBean factory = new SchedulerFactoryBean();
-        factory.setJobFactory(springBeanJobFactory());
-        factory.setQuartzProperties(quartzProperties());
-        return factory;
-    }
+	@Bean
+	public SchedulerFactoryBean schedulerFactoryBean() throws IOException {
+		SchedulerFactoryBean factory = new SchedulerFactoryBean();
+		factory.setJobFactory(springBeanJobFactory());
+		factory.setQuartzProperties(quartzProperties());
+		return factory;
+	}
 
-    public Properties quartzProperties() throws IOException {
-        PropertiesFactoryBean propertiesFactoryBean = new PropertiesFactoryBean();
-        propertiesFactoryBean.setLocation(new ClassPathResource("/quartz.properties"));
-        propertiesFactoryBean.afterPropertiesSet();
-        return propertiesFactoryBean.getObject();
-    }
+	public Properties quartzProperties() throws IOException {
+		PropertiesFactoryBean propertiesFactoryBean = new PropertiesFactoryBean();
+		propertiesFactoryBean.setLocation(new ClassPathResource("/quartz.properties"));
+		propertiesFactoryBean.afterPropertiesSet();
+		return propertiesFactoryBean.getObject();
+	}
 
-    @Bean
-    public JobDetail jobDetail() {
+	@Bean
+	public JobDetail jobDetail() {
 
-        return newJob().ofType(SampleJob.class).storeDurably().withIdentity(JobKey.jobKey("Qrtz_Job_Detail")).withDescription("Invoke Sample Job service...").build();
-    }
+		return newJob().ofType(SampleJob.class).storeDurably().withIdentity(JobKey.jobKey("Qrtz_Job_Detail"))
+				.withDescription("Invoke Sample Job service...").build();
+	}
 
-    @Bean
-    public Trigger trigger(JobDetail job) {
+	@Bean
+	public Trigger trigger(JobDetail job) {
 
-        int frequencyInSec = 10;
-        logger.info("Configuring trigger to fire every {} seconds", frequencyInSec);
+		int frequencyInSec = 60;
+		logger.info("Configuring trigger to fire every {} seconds", frequencyInSec);
 
-        return newTrigger().forJob(job).withIdentity(TriggerKey.triggerKey("Qrtz_Trigger")).withDescription("Sample trigger").withSchedule(simpleSchedule().withIntervalInSeconds(frequencyInSec).repeatForever()).build();
-    }
+		return newTrigger().forJob(job).withIdentity(TriggerKey.triggerKey("Qrtz_Trigger"))
+				.withDescription("Sample trigger")
+				.withSchedule(simpleSchedule().withIntervalInSeconds(frequencyInSec).repeatForever()).build();
+	}
 }
