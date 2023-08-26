@@ -2,7 +2,6 @@ package com.beamvex.cattrack.scheduler;
 
 import javax.sql.DataSource;
 
-import org.baeldung.springquartz.config.AutoWiringSpringBeanJobFactory;
 import org.quartz.JobDetail;
 import org.quartz.SimpleTrigger;
 import org.quartz.Trigger;
@@ -42,7 +41,7 @@ public class SpringQrtzScheduler {
 
     @Bean
     public SpringBeanJobFactory springBeanJobFactory() {
-        AutoWiringSpringBeanJobFactory jobFactory = new AutoWiringSpringBeanJobFactory();
+    	SpringBeanJobFactory jobFactory = new SpringBeanJobFactory();
         logger.debug("Configuring Job factory");
 
         jobFactory.setApplicationContext(applicationContext);
