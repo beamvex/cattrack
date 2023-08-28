@@ -40,8 +40,6 @@ public class TranformFlowList {
 
 			flowRepository.save(flowObj);
 
-			break;
-
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.beamvex.cattrack.scheduler;
 
+import org.quartz.DisallowConcurrentExecution;
 import org.quartz.Job;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
@@ -11,19 +12,21 @@ import org.springframework.stereotype.Component;
 import com.beamvex.cattrack.services.FatchFlowsJobService;
 
 @Component
+@DisallowConcurrentExecution
 public class SampleJob implements Job {
 
-    Logger logger = LoggerFactory.getLogger(getClass());
+	Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Autowired
-    private FatchFlowsJobService jobService;
+	@Autowired
+	private FatchFlowsJobService jobService;
 
-    public void execute(JobExecutionContext context) throws JobExecutionException {
+	@Override
+	public void execute(JobExecutionContext context) throws JobExecutionException {
 
-        logger.info("Job ** {} ** fired @ {}", context.getJobDetail().getKey().getName(), context.getFireTime());
+		logger.info("Job ** {} ** fired @ {}", context.getJobDetail().getKey().getName(), context.getFireTime());
 
-        jobService.executeSampleJob();
+		jobService.executeSampleJob();
 
-        logger.info("Next job scheduled @ {}", context.getNextFireTime());
-    }
+		logger.info("Next job scheduled @ {}", context.getNextFireTime());
+	}
 }
