@@ -1,7 +1,7 @@
 package com.beamvex.cattrack.redis.model;
 
 public class Cert {
-	private Object keyinfo[];
+	private String keyinfo[];
 	private String sha256;
 	private int notbefore;
 	private int notafter;
@@ -10,11 +10,11 @@ public class Cert {
 	private String issuer[][];
 	private String altnames[];
 
-	public Object[] getKeyinfo() {
+	public String[] getKeyinfo() {
 		return keyinfo;
 	}
 
-	public void setKeyinfo(Object keyinfo[]) {
+	public void setKeyinfo(String keyinfo[]) {
 		this.keyinfo = keyinfo;
 	}
 
