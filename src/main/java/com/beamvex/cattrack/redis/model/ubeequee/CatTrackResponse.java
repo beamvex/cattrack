@@ -1,7 +1,5 @@
 package com.beamvex.cattrack.redis.model.ubeequee;
 
-import java.util.ArrayList;
-
 public class CatTrackResponse {
 
 	// import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
@@ -28,12 +26,12 @@ public class CatTrackResponse {
 		public String positiondate;
 		public String speed;
 		public long timep;
-		public ArrayList<TmpBase> tmp_base;
-		public ArrayList<Object> tmp_wifi;
+		public TmpBase tmp_base[];
+		public Object tmp_wifi[];
 	}
 
 	public class Root {
-		public ArrayList<Datum> data;
+		public Datum data[];
 		public String message;
 		public int status;
 	}

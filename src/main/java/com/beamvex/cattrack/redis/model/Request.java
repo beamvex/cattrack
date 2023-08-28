@@ -1,7 +1,5 @@
 package com.beamvex.cattrack.redis.model;
 
-import java.util.ArrayList;
-
 public class Request {
 	private String method;
 	private String scheme;
@@ -9,7 +7,7 @@ public class Request {
 	private int port;
 	private String path;
 	private String http_version;
-	private ArrayList<ArrayList<String>> headers;
+	private String[][] headers;
 	private int contentLength;
 	private String contentHash;
 	private double timestamp_start;
@@ -64,11 +62,11 @@ public class Request {
 		this.http_version = http_version;
 	}
 
-	public ArrayList<ArrayList<String>> getHeaders() {
+	public String[][] getHeaders() {
 		return headers;
 	}
 
-	public void setHeaders(ArrayList<ArrayList<String>> headers) {
+	public void setHeaders(String[][] headers) {
 		this.headers = headers;
 	}
 

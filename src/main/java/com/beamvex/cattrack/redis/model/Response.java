@@ -1,12 +1,10 @@
 package com.beamvex.cattrack.redis.model;
 
-import java.util.ArrayList;
-
 public class Response {
 	private String http_version;
 	private int status_code;
 	private String reason;
-	private ArrayList<ArrayList<String>> headers;
+	private String[][] headers;
 	private int contentLength;
 	private String contentHash;
 	private double timestamp_start;
@@ -36,11 +34,11 @@ public class Response {
 		this.reason = reason;
 	}
 
-	public ArrayList<ArrayList<String>> getHeaders() {
+	public String[][] getHeaders() {
 		return headers;
 	}
 
-	public void setHeaders(ArrayList<ArrayList<String>> headers) {
+	public void setHeaders(String[][] headers) {
 		this.headers = headers;
 	}
 

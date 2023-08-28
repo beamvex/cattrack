@@ -1,22 +1,20 @@
 package com.beamvex.cattrack.redis.model;
 
-import java.util.ArrayList;
-
 public class Cert {
-	private ArrayList<Object> keyinfo;
+	private Object keyinfo[];
 	private String sha256;
 	private int notbefore;
 	private int notafter;
 	private String serial;
-	private ArrayList<ArrayList<String>> subject;
-	private ArrayList<ArrayList<String>> issuer;
-	private ArrayList<String> altnames;
+	private String subject[][];
+	private String issuer[][];
+	private String altnames[];
 
-	public ArrayList<Object> getKeyinfo() {
+	public Object[] getKeyinfo() {
 		return keyinfo;
 	}
 
-	public void setKeyinfo(ArrayList<Object> keyinfo) {
+	public void setKeyinfo(Object keyinfo[]) {
 		this.keyinfo = keyinfo;
 	}
 
@@ -52,27 +50,27 @@ public class Cert {
 		this.serial = serial;
 	}
 
-	public ArrayList<ArrayList<String>> getSubject() {
+	public String[][] getSubject() {
 		return subject;
 	}
 
-	public void setSubject(ArrayList<ArrayList<String>> subject) {
+	public void setSubject(String[][] subject) {
 		this.subject = subject;
 	}
 
-	public ArrayList<ArrayList<String>> getIssuer() {
+	public String[][] getIssuer() {
 		return issuer;
 	}
 
-	public void setIssuer(ArrayList<ArrayList<String>> issuer) {
+	public void setIssuer(String[][] issuer) {
 		this.issuer = issuer;
 	}
 
-	public ArrayList<String> getAltnames() {
+	public String[] getAltnames() {
 		return altnames;
 	}
 
-	public void setAltnames(ArrayList<String> altnames) {
+	public void setAltnames(String[] altnames) {
 		this.altnames = altnames;
 	}
 }

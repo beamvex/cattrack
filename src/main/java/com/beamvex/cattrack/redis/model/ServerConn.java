@@ -1,12 +1,10 @@
 package com.beamvex.cattrack.redis.model;
 
-import java.util.ArrayList;
-
 public class ServerConn {
 	private String id;
-	private ArrayList<Object> peername;
-	private ArrayList<Object> sockname;
-	private ArrayList<Object> address;
+	private String[] peername;
+	private String[] sockname;
+	private String[] address;
 	private boolean tls_established;
 	private Cert cert;
 	private String sni;
@@ -26,27 +24,27 @@ public class ServerConn {
 		this.id = id;
 	}
 
-	public ArrayList<Object> getPeername() {
+	public String[] getPeername() {
 		return peername;
 	}
 
-	public void setPeername(ArrayList<Object> peername) {
+	public void setPeername(String[] peername) {
 		this.peername = peername;
 	}
 
-	public ArrayList<Object> getSockname() {
+	public String[] getSockname() {
 		return sockname;
 	}
 
-	public void setSockname(ArrayList<Object> sockname) {
+	public void setSockname(String[] sockname) {
 		this.sockname = sockname;
 	}
 
-	public ArrayList<Object> getAddress() {
+	public String[] getAddress() {
 		return address;
 	}
 
-	public void setAddress(ArrayList<Object> address) {
+	public void setAddress(String[] address) {
 		this.address = address;
 	}
 

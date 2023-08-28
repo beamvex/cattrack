@@ -24,6 +24,15 @@ public class Flow implements Serializable {
 	private ServerConn server_conn;
 	private Request request;
 	private Response response;
+	private Error error;
+
+	public Error getError() {
+		return error;
+	}
+
+	public void setError(Error error) {
+		this.error = error;
+	}
 
 	public String getId() {
 		return id;
