@@ -1,11 +1,15 @@
 package com.beamvex.cattrack.services;
 
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.beamvex.cattrack.redis.Flow;
+import com.beamvex.cattrack.redis.FlowRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -13,6 +17,9 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 
 @Service
 public class TranformFlowList {
+
+	@Autowired
+	FlowRepository flowRepository;
 
 	Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -22,13 +29,25 @@ public class TranformFlowList {
 
 		mapper.findAndRegisterModules();
 
-		List<Object> flowMap = mapper.readValue(flows, List.class);
+		List<Object> flowList = mapper.readValue(flows, List.class);
 
 		ObjectWriter prettier = mapper.writerWithDefaultPrettyPrinter();
 
-		for (Object flow : flowMap) {
+		for (Object flowObj : flowList) {
 
-			logger.info(prettier.writeValueAsString(flow));
+			Map<String, Object> flowMap = (Map<String, Object>) flowObj;
+
+			String flowData = prettier.writeValueAsString(flowObj);
+
+			logger.info(flowData);
+
+			Flow flow = new Flow();
+
+			flow.setId((String) flowMap.get("id"));
+			flow.setData(flowData);
+
+			flowRepository.save(flow);
+
 		}
 	}
 
