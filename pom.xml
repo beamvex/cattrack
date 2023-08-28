@@ -7,6 +7,7 @@
 	<version>1.3.1</version>
 	<name>cattrack</name>
 	<description>Track the pussies</description>
+	<packaging>jar</packaging>
 
 	<properties>
 		<java.version>17</java.version>
@@ -96,10 +97,27 @@
 
 	<build>
 		<plugins>
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<version>${springboot.version}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+						<configuration>
+							<classifier>spring-boot</classifier>
+							<mainClass>
+								com.beamvex.cattrack.CattrackApplication
+							</mainClass>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
+
+
 		</plugins>
 	</build>
 
