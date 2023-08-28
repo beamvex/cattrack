@@ -11,6 +11,7 @@ import java.net.http.HttpResponse.BodyHandlers;
 import org.apache.http.client.utils.URIBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +31,9 @@ public class FatchFlowsJobService {
 
 	@Value("${mitmPort}")
 	private Integer mitmPort;
+
+	@Autowired
+	private TranformFlowList transformFlowList;
 
 	public void executeSampleJob() {
 
@@ -52,7 +56,8 @@ public class FatchFlowsJobService {
 			HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
 			logger.info(request.toString());
-			
+
+			transformFlowList.transformFlows(response.body());
 
 		} catch (URISyntaxException e) {
 			logger.error("Error while executing sample job", e);
