@@ -38,12 +38,14 @@ public class TranformFlowList {
 			Map<String, Object> flowMap = (Map<String, Object>) flowObj;
 
 			String flowData = prettier.writeValueAsString(flowObj);
+			String id = (String) flowMap.get("id");
 
-			logger.info(flowData);
+			logger.debug(flowData);
+			logger.info("Saving {}", id);
 
 			Flow flow = new Flow();
 
-			flow.setId((String) flowMap.get("id"));
+			flow.setId(id);
 			flow.setData(flowData);
 
 			flowRepository.save(flow);
