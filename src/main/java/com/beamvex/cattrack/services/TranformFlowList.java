@@ -1,8 +1,5 @@
 package com.beamvex.cattrack.services;
 
-import java.util.List;
-import java.util.Map;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,26 +26,21 @@ public class TranformFlowList {
 
 		mapper.findAndRegisterModules();
 
-		List<Object> flowList = mapper.readValue(flows, List.class);
+		Flow flowList[] = mapper.readValue(flows, Flow[].class);
 
 		ObjectWriter prettier = mapper.writerWithDefaultPrettyPrinter();
 
-		for (Object flowObj : flowList) {
-
-			Map<String, Object> flowMap = (Map<String, Object>) flowObj;
+		for (Flow flowObj : flowList) {
 
 			String flowData = prettier.writeValueAsString(flowObj);
-			String id = (String) flowMap.get("id");
+			String id = flowObj.getId();
 
 			logger.debug(flowData);
 			logger.info("Saving {}", id);
 
-			Flow flow = new Flow();
+			flowRepository.save(flowObj);
 
-			flow.setId(id);
-			flow.setData(flowData);
-
-			flowRepository.save(flow);
+			break;
 
 		}
 	}
