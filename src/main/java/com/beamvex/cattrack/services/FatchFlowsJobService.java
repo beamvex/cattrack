@@ -15,7 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SampleJobService {
+public class FatchFlowsJobService {
 
 	private Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -52,7 +52,7 @@ public class SampleJobService {
 			HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
 			logger.info(request.toString());
-			logger.info(response.body());
+			
 
 		} catch (URISyntaxException e) {
 			logger.error("Error while executing sample job", e);
