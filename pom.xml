@@ -10,6 +10,7 @@
 	<packaging>jar</packaging>
 
 	<properties>
+		<maven.compiler.release>17</maven.compiler.release>
 		<java.version>17</java.version>
 		<quartz.version>2.3.2</quartz.version>
 		<c3p0.version>0.9.5.5</c3p0.version>
