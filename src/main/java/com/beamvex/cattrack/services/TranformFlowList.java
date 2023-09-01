@@ -1,10 +1,10 @@
 package com.beamvex.cattrack.services;
 
+import java.util.Date;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.beamvex.cattrack.redis.FlowRepository;
 import com.beamvex.cattrack.redis.model.Flow;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,32 +15,46 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 @Service
 public class TranformFlowList {
 
-	@Autowired
-	FlowRepository flowRepository;
+  @Autowired FlowRepository flowRepository;
 
-	Logger logger = LoggerFactory.getLogger(getClass());
+  @Autowired DeleteFlowJobService deleteService;
 
-	public void transformFlows(String flows) throws JsonMappingException, JsonProcessingException {
+  Logger logger = LoggerFactory.getLogger(getClass());
 
-		ObjectMapper mapper = new ObjectMapper();
+  public void transformFlows(String flows, String xsrfToken)
+      throws JsonMappingException, JsonProcessingException {
 
-		mapper.findAndRegisterModules();
+    ObjectMapper mapper = new ObjectMapper();
 
-		Flow flowList[] = mapper.readValue(flows, Flow[].class);
+    mapper.findAndRegisterModules();
 
-		ObjectWriter prettier = mapper.writerWithDefaultPrettyPrinter();
+    Flow flowList[] = mapper.readValue(flows, Flow[].class);
 
-		for (Flow flowObj : flowList) {
+    ObjectWriter prettier = mapper.writerWithDefaultPrettyPrinter();
 
-			String flowData = prettier.writeValueAsString(flowObj);
-			String id = flowObj.getId();
+    for (Flow flowObj : flowList) {
 
-			logger.debug(flowData);
-			logger.info("Saving {}", id);
+      String flowData = prettier.writeValueAsString(flowObj);
+      String id = flowObj.getId();
 
-			flowRepository.save(flowObj);
+      Long epoch = (long) flowObj.getResponse().getTimestamp_end();
 
-		}
-	}
+      Date epochDate = new Date(epoch * 1000);
+      Date now = new Date();
+      Long age = now.getTime() - epochDate.getTime();
 
+      String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
+
+      logger.info("Flow time: {} {} ago", date, age);
+
+      logger.debug(flowData);
+      logger.info("Saving {}", id);
+
+      flowRepository.save(flowObj);
+
+      if (age > 2 * 60 * 1000) {
+        deleteService.deleteFlow(id, xsrfToken);
+      }
+    }
+  }
 }
