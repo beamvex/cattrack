@@ -2,44 +2,38 @@ package com.beamvex.cattrack.redis.model.ubeequee;
 
 public class CatTrackResponse {
 
-	// import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
-	// import com.fasterxml.jackson.annotation.JsonProperty; // version 2.11.1
-	/*
-	 * ObjectMapper om = new ObjectMapper(); Root root = om.readValue(myJsonString,
-	 * Root.class);
-	 */
-	public class Datum {
-		public String battery;
-		public int datatype;
-		public String did;
-		public String direction;
-		public String eastwest;
-		public String gpsrang;
-		public int id;
-		public int isbeidou;
-		public double lat;
-		public int lat_co;
-		public double lng;
-		public int lng_co;
-		public String loc_floor;
-		public String northsouth;
-		public String positiondate;
-		public String speed;
-		public long timep;
-		public TmpBase tmp_base[];
-		public Object tmp_wifi[];
-	}
+  // import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
+  // import com.fasterxml.jackson.annotation.JsonProperty; // version 2.11.1
+  /*
+   * ObjectMapper om = new ObjectMapper(); Root root = om.readValue(myJsonString,
+   * Root.class);
+   */
 
-	public class Root {
-		public Datum data[];
-		public String message;
-		public int status;
-	}
+  public Datum data[];
+  public String message;
+  public int status;
 
-	public class TmpBase {
-		public String cid;
-		public String lac;
-		public String rxlev;
-	}
+  public Datum[] getData() {
+    return data;
+  }
 
+  public void setData(Datum[] data) {
+    this.data = data;
+  }
+
+  public String getMessage() {
+    return message;
+  }
+
+  public void setMessage(String message) {
+    this.message = message;
+  }
+
+  public int getStatus() {
+    return status;
+  }
+
+  public void setStatus(int status) {
+    this.status = status;
+  }
 }
