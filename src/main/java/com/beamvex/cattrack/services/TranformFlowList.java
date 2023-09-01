@@ -1,9 +1,11 @@
 package com.beamvex.cattrack.services;
 
 import java.util.Date;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import com.beamvex.cattrack.redis.FlowRepository;
 import com.beamvex.cattrack.redis.model.Flow;
@@ -18,6 +20,9 @@ public class TranformFlowList {
   @Autowired FlowRepository flowRepository;
 
   @Autowired DeleteFlowJobService deleteService;
+
+  @Value("${filterHost}")
+  private String filterHost;
 
   Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -37,22 +42,30 @@ public class TranformFlowList {
       String flowData = prettier.writeValueAsString(flowObj);
       String id = flowObj.getId();
 
-      Long epoch = (long) flowObj.getResponse().getTimestamp_end();
+      String host = flowObj.getRequest().getPretty_host();
 
-      Date epochDate = new Date(epoch * 1000);
-      Date now = new Date();
-      Long age = now.getTime() - epochDate.getTime();
+      if (StringUtils.equals(host, filterHost)) {
 
-      String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
+        Long epoch = (long) flowObj.getResponse().getTimestamp_end();
 
-      logger.info("Flow time: {} {} ago", date, age);
+        Date epochDate = new Date(epoch * 1000);
+        Date now = new Date();
+        Long age = now.getTime() - epochDate.getTime();
 
-      logger.debug(flowData);
-      logger.info("Saving {}", id);
+        String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
 
-      flowRepository.save(flowObj);
+        logger.info("Flow time: {} {} ago", date, age);
 
-      if (age > 2 * 60 * 1000) {
+        logger.debug(flowData);
+        logger.info("Saving {}", id);
+
+        flowRepository.save(flowObj);
+
+        if (age > 2 * 60 * 1000) {
+          deleteService.deleteFlow(id, xsrfToken);
+        }
+      } else {
+        logger.info("Deleting filterHost {} {}", id, host);
         deleteService.deleteFlow(id, xsrfToken);
       }
     }
