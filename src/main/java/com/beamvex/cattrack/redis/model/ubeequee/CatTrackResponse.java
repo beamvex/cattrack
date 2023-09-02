@@ -1,5 +1,8 @@
 package com.beamvex.cattrack.redis.model.ubeequee;
 
+import org.springframework.data.redis.core.RedisHash;
+
+@RedisHash(value = "CatTrack", timeToLive = 86400L)
 public class CatTrackResponse {
 
   // import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
@@ -9,9 +12,18 @@ public class CatTrackResponse {
    * Root.class);
    */
 
+  private String id;
   public Datum data[];
   public String message;
   public int status;
+
+  public String getId() {
+    return id;
+  }
+
+  public void setId(String id) {
+    this.id = id;
+  }
 
   public Datum[] getData() {
     return data;

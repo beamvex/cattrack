@@ -21,6 +21,8 @@ public class TranformFlowList {
 
   @Autowired DeleteFlowJobService deleteService;
 
+  @Autowired GetCatTrackDataService getCatTrackDataService;
+
   @Value("${filterHost}")
   private String filterHost;
 
@@ -60,6 +62,8 @@ public class TranformFlowList {
         logger.info("Saving {}", id);
 
         flowRepository.save(flowObj);
+
+        getCatTrackDataService.getCatData(id, xsrfToken);
 
         if (age > 2 * 60 * 1000) {
           deleteService.deleteFlow(id, xsrfToken);
