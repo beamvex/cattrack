@@ -25,6 +25,9 @@ public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
   @Value("${elasticSearchPassword}")
   private String elasticSearchPassword;
 
+  @Value("${elasticSearchUsername}")
+  private String elasticSearchUsername;
+
   Logger logger = LoggerFactory.getLogger(getClass());
 
   public ElasticSearchConfig() {
@@ -43,6 +46,7 @@ public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
     ClientConfiguration clientConfiguration =
         ClientConfiguration.builder()
             .connectedTo(sub.replace("${elasticSearchHost}:${elasticSearchPort}"))
+            .withBasicAuth(elasticSearchUsername, elasticSearchPassword)
             .build();
 
     return RestClients.create(clientConfiguration).rest();
