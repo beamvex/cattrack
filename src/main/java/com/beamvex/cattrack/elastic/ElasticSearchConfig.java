@@ -42,7 +42,7 @@ public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
 
     ClientConfiguration clientConfiguration =
         ClientConfiguration.builder()
-            .connectedTo(sub.replace("${elasticSearchHost}:$elasticSearchPort}"))
+            .connectedTo(sub.replace("${elasticSearchHost}:${elasticSearchPort}"))
             .build();
 
     return RestClients.create(clientConfiguration).rest();
