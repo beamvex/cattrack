@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import com.beamvex.cattrack.redis.CatTrackRepository;
+import com.beamvex.cattrack.elastic.CatTrackRepository;
 import com.beamvex.cattrack.redis.model.ubeequee.CatTrackResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
