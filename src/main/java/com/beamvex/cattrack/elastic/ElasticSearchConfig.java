@@ -3,18 +3,15 @@ package com.beamvex.cattrack.elastic;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.commons.text.StringSubstitutor;
-import org.elasticsearch.client.RestHighLevelClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.elasticsearch.client.ClientConfiguration;
-import org.springframework.data.elasticsearch.client.RestClients;
-import org.springframework.data.elasticsearch.config.AbstractElasticsearchConfiguration;
+import org.springframework.data.elasticsearch.client.elc.ElasticsearchConfiguration;
 
 @Configuration
-public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
+public class ElasticSearchConfig extends ElasticsearchConfiguration {
 
   @Value("${elasticSearchHost}")
   private String elasticSearchHost;
@@ -34,10 +31,8 @@ public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
     logger.info("############### Loading elasticSearch Config");
   }
 
-  @Bean
   @Override
-  public RestHighLevelClient elasticsearchClient() {
-
+  public ClientConfiguration clientConfiguration() {
     Map<String, String> attrs = new HashMap<>();
     attrs.put("elasticSearchHost", elasticSearchHost);
     attrs.put("elasticSearchPort", elasticSearchPort);
@@ -49,6 +44,6 @@ public class ElasticSearchConfig extends AbstractElasticsearchConfiguration {
             .withBasicAuth(elasticSearchUsername, elasticSearchPassword)
             .build();
 
-    return RestClients.create(clientConfiguration).rest();
+    return clientConfiguration;
   }
 }
