@@ -61,16 +61,16 @@ public class FatchFlowsJobService {
 
     HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
-    logger.info(request.toString());
+    logger.debug(request.toString());
 
     List<String> setCookies = response.headers().allValues("set-cookie");
 
     for (String cookie : setCookies) {
-      logger.info(cookie);
+      logger.debug(cookie);
 
       Matcher matches = p.matcher(cookie);
       if (matches.matches()) {
-        logger.info(matches.group(1));
+        logger.debug(matches.group(1));
         return matches.group(1);
       }
     }
@@ -89,7 +89,7 @@ public class FatchFlowsJobService {
       return;
     }
 
-    logger.info("The sample job has begun...");
+    logger.info("Fetch Data Job has begun...");
     try {
 
       String xsrfToken = getXSRFToken();
@@ -117,7 +117,7 @@ public class FatchFlowsJobService {
 
       HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
-      logger.info(request.toString());
+      logger.debug(request.toString());
 
       transformFlowList.transformFlows(response.body(), xsrfToken);
 
@@ -128,7 +128,7 @@ public class FatchFlowsJobService {
     } catch (InterruptedException e) {
       logger.error("Error while executing sample job", e);
     } finally {
-      logger.info("Sample job has finished...");
+      logger.info("Fetch Data job has finished...");
     }
   }
 }

@@ -56,10 +56,10 @@ public class TranformFlowList {
 
         String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
 
-        logger.info("Flow time: {} {} ago", date, age);
+        logger.debug("Flow time: {} {} ago", date, age);
 
         logger.debug(flowData);
-        logger.info("Saving {}", id);
+        logger.debug("Saving {}", id);
 
         flowRepository.save(flowObj);
 
@@ -69,7 +69,7 @@ public class TranformFlowList {
           deleteService.deleteFlow(id, xsrfToken);
         }
       } else {
-        logger.info("Deleting filterHost {} {}", id, host);
+        logger.debug("Deleting filterHost {} {}", id, host);
         deleteService.deleteFlow(id, xsrfToken);
       }
     }

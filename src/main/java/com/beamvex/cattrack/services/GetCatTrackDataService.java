@@ -68,7 +68,7 @@ public class GetCatTrackDataService {
 
       HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
-      logger.info(request.toString());
+      logger.debug(request.toString());
       String body = response.body();
 
       ObjectMapper mapper = new ObjectMapper();
@@ -105,7 +105,7 @@ public class GetCatTrackDataService {
     } catch (InterruptedException e) {
       logger.error("Error while executing sample job", e);
     } finally {
-      logger.info("Sample job has finished...");
+      logger.debug("Sample job has finished...");
     }
   }
 }

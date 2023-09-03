@@ -61,8 +61,8 @@ public class DeleteFlowJobService {
 
       HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 
-      logger.info(request.toString());
-      logger.info(response.body());
+      logger.debug(request.toString());
+      logger.debug(response.body());
 
     } catch (URISyntaxException e) {
       logger.error("Error while executing sample job", e);
@@ -71,7 +71,7 @@ public class DeleteFlowJobService {
     } catch (InterruptedException e) {
       logger.error("Error while executing sample job", e);
     } finally {
-      logger.info("Sample job has finished...");
+      logger.debug("Sample job has finished...");
     }
   }
 }
