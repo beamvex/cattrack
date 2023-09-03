@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import com.beamvex.cattrack.elastic.FlowRepository;
 import com.beamvex.cattrack.redis.model.Flow;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -16,8 +15,6 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 
 @Service
 public class TranformFlowList {
-
-  @Autowired FlowRepository flowRepository;
 
   @Autowired DeleteFlowJobService deleteService;
 
@@ -60,8 +57,6 @@ public class TranformFlowList {
 
         logger.debug(flowData);
         logger.debug("Saving {}", id);
-
-        flowRepository.save(flowObj);
 
         getCatTrackDataService.getCatData(id, xsrfToken);
 
