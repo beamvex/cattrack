@@ -92,7 +92,12 @@ public class GetCatTrackDataService {
       String jsonStr = jsonStrBldr.toString();
       CatTrackResponse cattrack = mapper.readValue(jsonStr, CatTrackResponse.class);
 
-      cattrack.setId(flowId);
+      StringBuilder sb = new StringBuilder();
+      sb.append(cattrack.getData()[0].getDid())
+          .append("_")
+          .append(cattrack.getData()[0].getTimep());
+
+      cattrack.setId(sb.toString());
 
       catTrackRepository.save(cattrack);
       // logger.info();
