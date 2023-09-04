@@ -92,14 +92,16 @@ public class GetCatTrackDataService {
       String jsonStr = jsonStrBldr.toString();
       CatTrackResponse cattrack = mapper.readValue(jsonStr, CatTrackResponse.class);
 
-      StringBuilder sb = new StringBuilder();
-      sb.append(cattrack.getData()[0].getDid())
-          .append("_")
-          .append(cattrack.getData()[0].getTimep());
+      if (cattrack.getData() != null && cattrack.getData().length > 0) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(cattrack.getData()[0].getDid())
+            .append("_")
+            .append(cattrack.getData()[0].getTimep());
 
-      cattrack.setId(sb.toString());
+        cattrack.setId(sb.toString());
 
-      catTrackRepository.save(cattrack);
+        catTrackRepository.save(cattrack);
+      }
       // logger.info();
       // ObjectWriter prettier = mapper.writerWithDefaultPrettyPrinter();
 
