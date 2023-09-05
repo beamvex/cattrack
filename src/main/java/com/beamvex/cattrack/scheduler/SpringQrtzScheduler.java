@@ -1,5 +1,6 @@
 package com.beamvex.cattrack.scheduler;
 
+import java.util.Map;
 import javax.sql.DataSource;
 import org.quartz.JobDetail;
 import org.quartz.SimpleTrigger;
@@ -7,6 +8,7 @@ import org.quartz.Trigger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.quartz.QuartzDataSource;
@@ -47,15 +49,18 @@ public class SpringQrtzScheduler {
 
   @Bean
   public SchedulerFactoryBean scheduler(
-      Trigger trigger, JobDetail job, DataSource quartzDataSource) {
+      Map<String, JobDetail> jobMap, Map<String, Trigger> triggers, DataSource quartzDataSource) {
 
     SchedulerFactoryBean schedulerFactory = new SchedulerFactoryBean();
     schedulerFactory.setConfigLocation(new ClassPathResource("quartz.properties"));
 
     logger.debug("Setting the Scheduler up");
     schedulerFactory.setJobFactory(springBeanJobFactory());
-    schedulerFactory.setJobDetails(job);
-    schedulerFactory.setTriggers(trigger);
+
+    JobDetail[] jobs = jobMap.values().toArray(new JobDetail[0]);
+    Trigger[] tr = triggers.values().toArray(new Trigger[0]);
+    schedulerFactory.setJobDetails(jobs);
+    schedulerFactory.setTriggers(tr);
 
     // Comment the following line to use the default Quartz job store.
     schedulerFactory.setDataSource(quartzDataSource);
@@ -63,8 +68,8 @@ public class SpringQrtzScheduler {
     return schedulerFactory;
   }
 
-  @Bean
-  public JobDetailFactoryBean jobDetail() {
+  @Bean(name = "FetchJob")
+  public JobDetailFactoryBean jobDetailFetchJob() {
 
     JobDetailFactoryBean jobDetailFactory = new JobDetailFactoryBean();
     jobDetailFactory.setJobClass(SampleJob.class);
@@ -74,8 +79,8 @@ public class SpringQrtzScheduler {
     return jobDetailFactory;
   }
 
-  @Bean
-  public SimpleTriggerFactoryBean trigger(JobDetail job) {
+  @Bean(name = "FetchTrigger")
+  public SimpleTriggerFactoryBean triggerFetchJob(@Qualifier("FetchJob") JobDetail job) {
 
     SimpleTriggerFactoryBean trigger = new SimpleTriggerFactoryBean();
     trigger.setJobDetail(job);
