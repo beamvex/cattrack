@@ -45,23 +45,25 @@ public class TranformFlowList {
 
       if (StringUtils.equals(host, filterHost)) {
 
-        Long epoch = (long) flowObj.getResponse().getTimestamp_end();
+        if (flowObj.getResponse() != null) {
+          Long epoch = (long) flowObj.getResponse().getTimestamp_end();
 
-        Date epochDate = new Date(epoch * 1000);
-        Date now = new Date();
-        Long age = now.getTime() - epochDate.getTime();
+          Date epochDate = new Date(epoch * 1000);
+          Date now = new Date();
+          Long age = now.getTime() - epochDate.getTime();
 
-        String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
+          String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(epochDate);
 
-        logger.debug("Flow time: {} {} ago", date, age);
+          logger.debug("Flow time: {} {} ago", date, age);
 
-        logger.debug(flowData);
-        logger.debug("Saving {}", id);
+          logger.debug(flowData);
+          logger.debug("Saving {}", id);
 
-        getCatTrackDataService.getCatData(id, xsrfToken);
+          getCatTrackDataService.getCatData(id, xsrfToken);
 
-        if (age > 2 * 60 * 1000) {
-          deleteService.deleteFlow(id, xsrfToken);
+          if (age > 2 * 60 * 1000) {
+            deleteService.deleteFlow(id, xsrfToken);
+          }
         }
       } else {
         logger.debug("Deleting filterHost {} {}", id, host);
