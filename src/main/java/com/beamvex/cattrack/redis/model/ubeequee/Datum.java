@@ -1,25 +1,34 @@
 package com.beamvex.cattrack.redis.model.ubeequee;
 
 public class Datum {
-  public String battery;
-  public int datatype;
-  public String did;
-  public String direction;
-  public String eastwest;
-  public String gpsrang;
-  public int id;
-  public int isbeidou;
-  public double lat;
-  public int lat_co;
-  public double lng;
-  public int lng_co;
-  public String loc_floor;
-  public String northsouth;
-  public String positiondate;
-  public String speed;
-  public long timep;
-  public TmpBase tmp_base[];
-  public Object tmp_wifi[];
+  private String battery;
+  private int datatype;
+  private String did;
+  private String direction;
+  private String eastwest;
+  private String gpsrang;
+  private int id;
+  private int isbeidou;
+  private double lat;
+  private int lat_co;
+  private double lng;
+  private int lng_co;
+  private String loc_floor;
+  private String northsouth;
+  private String positiondate;
+  private String speed;
+  private long timep;
+  private TmpBase tmp_base[];
+  private Object tmp_wifi[];
+  private int mcc;
+
+  public int getMcc() {
+    return mcc;
+  }
+
+  public void setMcc(int mcc) {
+    this.mcc = mcc;
+  }
 
   public String getBattery() {
     return battery;
