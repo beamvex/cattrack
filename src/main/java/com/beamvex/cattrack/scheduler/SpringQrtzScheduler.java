@@ -73,7 +73,7 @@ public class SpringQrtzScheduler {
 
     JobDetailFactoryBean jobDetailFactory = new JobDetailFactoryBean();
     jobDetailFactory.setJobClass(SampleJob.class);
-    jobDetailFactory.setName("Qrtz_Job_Detail");
+    jobDetailFactory.setName("Qrtz_Job_Detail_Fetch");
     jobDetailFactory.setDescription("Invoke Sample Job service...");
     jobDetailFactory.setDurability(true);
     return jobDetailFactory;
@@ -90,7 +90,35 @@ public class SpringQrtzScheduler {
 
     trigger.setRepeatInterval(frequencyInSec * 1000);
     trigger.setRepeatCount(SimpleTrigger.REPEAT_INDEFINITELY);
-    trigger.setName("Qrtz_Trigger");
+    trigger.setName("Qrtz_Trigger_Fetch");
+
+    return trigger;
+  }
+
+  @Bean(name = "HousekeepingJob")
+  public JobDetailFactoryBean jobDetailHousekeepingJob() {
+
+    JobDetailFactoryBean jobDetailFactory = new JobDetailFactoryBean();
+    jobDetailFactory.setJobClass(HousekeepingJob.class);
+    jobDetailFactory.setName("Qrtz_Job_Detail_Housekeeping");
+    jobDetailFactory.setDescription("Invoke Sample Job service...");
+    jobDetailFactory.setDurability(true);
+    return jobDetailFactory;
+  }
+
+  @Bean(name = "HousekeepingTrigger")
+  public SimpleTriggerFactoryBean triggerHousekeepingJob(
+      @Qualifier("HousekeepingJob") JobDetail job) {
+
+    SimpleTriggerFactoryBean trigger = new SimpleTriggerFactoryBean();
+    trigger.setJobDetail(job);
+
+    int frequencyInSec = 10;
+    logger.info("Configuring trigger to fire every {} seconds", frequencyInSec);
+
+    trigger.setRepeatInterval(frequencyInSec * 1000);
+    trigger.setRepeatCount(SimpleTrigger.REPEAT_INDEFINITELY);
+    trigger.setName("Qrtz_Trigger_Housekeeping");
 
     return trigger;
   }
