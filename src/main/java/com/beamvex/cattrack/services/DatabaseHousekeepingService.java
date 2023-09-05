@@ -24,7 +24,14 @@ public class DatabaseHousekeepingService {
 
     Pageable pageable = null;
 
-    Page<CatTrackResponse> result = catTrackRepository.findByTimestamp(169389718760874L, pageable);
+    long now = System.currentTimeMillis();
+
+    now -= 43200000l;
+    now *= 100l;
+
+    logger.info("Request older than {}", now);
+
+    Page<CatTrackResponse> result = catTrackRepository.findByTimestamp(now, pageable);
 
     logger.info("{}", result.getSize());
   }
