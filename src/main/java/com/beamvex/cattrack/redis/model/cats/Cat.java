@@ -1,4 +1,4 @@
-package com.beamvex.cattrack.config;
+package com.beamvex.cattrack.redis.model.cats;
 
 public class Cat {
 
