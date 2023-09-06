@@ -12,4 +12,7 @@ public interface CatTrackRepository extends ElasticsearchRepository<CatTrackResp
 
   @Query("{\"bool\": {\"must\": [{\"range\": {\"data.timep\": { \"gte\" : 10, \"lte\" : ?0 }}}]}}")
   Page<CatTrackResponse> findByTimestamp(Long timestamp, Pageable pageable);
+
+  @Query("{\"bool\": {\"must\": [{\"match\": {\"data.did\": \"?0\"}}]}}")
+  Page<CatTrackResponse> findByCat(Long timestamp, Pageable pageable);
 }
