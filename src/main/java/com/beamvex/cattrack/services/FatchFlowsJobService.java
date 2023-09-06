@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import com.beamvex.cattrack.config.Cats;
+import com.beamvex.cattrack.config.CatTrackConfig;
 
 @Service
 public class FatchFlowsJobService {
@@ -41,7 +41,7 @@ public class FatchFlowsJobService {
   @Value("${mitmPort}")
   private Integer mitmPort;
 
-  @Autowired private Cats cats;
+  @Autowired private CatTrackConfig cats;
 
   Pattern p = Pattern.compile("_xsrf=([^;]+); Path=/");
 

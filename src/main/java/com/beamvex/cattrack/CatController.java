@@ -6,12 +6,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import com.beamvex.cattrack.config.Cat;
-import com.beamvex.cattrack.config.Cats;
+import com.beamvex.cattrack.config.CatTrackConfig;
 
 @RestController
 public class CatController {
 
-  @Autowired Cats cats;
+  @Autowired CatTrackConfig cats;
 
   @GetMapping("/cat")
   public Map<String, Cat> cats() {
