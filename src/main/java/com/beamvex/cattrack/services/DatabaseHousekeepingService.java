@@ -26,7 +26,7 @@ public class DatabaseHousekeepingService {
 
     long now = System.currentTimeMillis();
 
-    now -= 43200000l;
+    now -= 86400000l;
     now *= 100l;
 
     logger.info("Request older than {}", now);
