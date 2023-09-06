@@ -1,5 +1,6 @@
 package com.beamvex.cattrack;
 
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,7 +14,7 @@ public class CatController {
   @Autowired Cats cats;
 
   @GetMapping("/cat")
-  public Object cats() {
+  public Map<String, Cat> cats() {
     return cats.getCats();
   }
 
