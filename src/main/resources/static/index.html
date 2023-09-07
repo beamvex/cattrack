@@ -362,8 +362,10 @@
           <use xlink:href="#cat-face" />
         </svg>
 
-        CatTrack Pro</a
-      >
+        CatTrack Pro
+      </a>
+
+      <p id="demo"></p>
 
       <ul class="navbar-nav flex-row d-md-none">
         <li class="nav-item text-nowrap">
@@ -565,7 +567,7 @@
               </button>
             </div>
           </div>
-          <div id="map" height="800px" width="100%"></div>
+          <div id="map" style="height: 800px; width: 100%"></div>
         </main>
       </div>
     </div>
@@ -617,6 +619,49 @@
           ? console.warn(p + " only loads once. Ignoring:", g)
           : (d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n)));
       })({ key: "AIzaSyD7j1bD5uJ56CrrzFu77XhhbT8r2FFdSqA", v: "beta" });
+    </script>
+
+    <script>
+      const mapKey = "";
+
+      // Initialize and add the map
+      let map;
+
+      async function initMap() {
+        // The location of Uluru
+        const position = { lat: 53.154082, lng: -0.4117967 };
+        // Request needed libraries.
+        //@ts-ignore
+        const { Map } = await google.maps.importLibrary("maps");
+        const { AdvancedMarkerElement } = await google.maps.importLibrary(
+          "marker"
+        );
+
+        // The map, centered at Uluru
+        map = new Map(document.getElementById("map"), {
+          zoom: 17,
+          center: position,
+          mapId: "DEMO_MAP_ID",
+        });
+
+        // The marker, positioned at Uluru
+        const marker = new AdvancedMarkerElement({
+          map: map,
+          position: position,
+          title: "Uluru",
+        });
+      }
+
+      initMap();
+
+      const myTimeout = setTimeout(myGreeting, 1000);
+      let count = 0;
+
+      function myGreeting() {
+        document.getElementById("demo").innerHTML = "#" + count;
+        count++;
+        setTimeout(myGreeting, 1000);
+      }
     </script>
   </body>
 </html>
