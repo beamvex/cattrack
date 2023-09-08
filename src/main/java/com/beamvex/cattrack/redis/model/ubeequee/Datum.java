@@ -21,6 +21,15 @@ public class Datum {
   private TmpBase tmp_base[];
   private Object tmp_wifi[];
   private int mcc;
+  private int mnc;
+
+  public int getMnc() {
+    return mnc;
+  }
+
+  public void setMnc(int mnc) {
+    this.mnc = mnc;
+  }
 
   public int getMcc() {
     return mcc;
