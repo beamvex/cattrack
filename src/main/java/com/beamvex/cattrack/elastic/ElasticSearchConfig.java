@@ -25,6 +25,9 @@ public class ElasticSearchConfig extends ElasticsearchConfiguration {
   @Value("${elasticSearchUsername}")
   private String elasticSearchUsername;
 
+  @Value("${elasticSearchMock:false}")
+  private boolean elasticSearchMock;
+
   Logger logger = LoggerFactory.getLogger(getClass());
 
   public ElasticSearchConfig() {
