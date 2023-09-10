@@ -234,6 +234,12 @@
     </div>
   -->
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="battery-half" viewBox="0 0 16 16">
+        <path d="M2 6h5v4H2V6z" />
+        <path
+          d="M2 4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H2zm10 1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h10zm4 3a1.5 1.5 0 0 1-1.5 1.5v-3A1.5 1.5 0 0 1 16 8z"
+        />
+      </symbol>
       <symbol id="calendar3" viewBox="0 0 16 16">
         <path
           d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"
@@ -552,20 +558,52 @@
             <h1 class="h2">Dashboard</h1>
             <div class="btn-toolbar mb-2 mb-md-0">
               <div class="btn-group me-2">
-                <button type="button" class="btn btn-sm btn-outline-secondary">
-                  Share
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  style="
+                    color: white;
+                    border-color: darkgreen;
+                    background-color: green;
+                  "
+                >
+                  Win
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#battery-half" />
+                  </svg>
+                  <span id="battery.win">0</span>%
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary">
-                  Export
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  style="
+                    color: white;
+                    border-color: darkblue;
+                    background-color: blue;
+                  "
+                >
+                  Ted
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#battery-half" />
+                  </svg>
+                  <span id="battery.ted">0</span>%
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  style="
+                    color: white;
+                    border-color: darkred;
+                    background-color: red;
+                  "
+                >
+                  Boz
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#battery-half" />
+                  </svg>
+                  <span id="battery.boz">0</span>%
                 </button>
               </div>
-              <button
-                type="button"
-                class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1"
-              >
-                <svg class="bi"><use xlink:href="#calendar3" /></svg>
-                This week
-              </button>
             </div>
           </div>
           <div id="map" style="height: 800px; width: 100%"></div>
@@ -720,12 +758,15 @@
 
         console.log(winCurrent);
 
-        if (winCurrent.datatype === 3) {
+        if (winCurrent.datatype !== 1) {
           console.log("off the reservation!", 0 - winCurrent.lng);
           marker.position = { lat: winCurrent.lat, lng: 0 - winCurrent.lng };
         } else {
           marker.position = { lat: winCurrent.lat, lng: winCurrent.lng };
         }
+
+        let bat = document.getElementById("battery." + cat);
+        bat.innerText = winCurrent.battery;
       }
     </script>
   </body>
