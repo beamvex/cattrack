@@ -7,7 +7,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.commons.text.StringSubstitutor;
@@ -93,6 +96,19 @@ public class GetCatTrackDataService {
       CatTrackResponse cattrack = mapper.readValue(jsonStr, CatTrackResponse.class);
 
       if (cattrack.getData() != null && cattrack.getData().length > 0) {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
+        ZonedDateTime zonedDateTime =
+            ZonedDateTime.parse(cattrack.getData()[0].getPositiondate() + " Z", formatter);
+
+        logger.debug(
+            "{} {} {}",
+            new Date(cattrack.getData()[0].getTimep()),
+            cattrack.getData()[0].getPositiondate(),
+            zonedDateTime);
+
+        cattrack.getData()[0].setTimep(zonedDateTime.toInstant().toEpochMilli());
+
         StringBuilder sb = new StringBuilder();
         sb.append(cattrack.getData()[0].getDid())
             .append("_")
