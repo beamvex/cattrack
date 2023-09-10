@@ -623,7 +623,7 @@
     </script>
 
     <script>
-      const rate = 10000;
+      const rate = 1000;
       const mapKey = "";
 
       const markers = {
@@ -697,8 +697,13 @@
       let count = 0;
 
       function getData() {
-        console.log("beating...", count);
+        if (count == 30) {
+          getCatsData();
+          count = 0;
+        }
+        console.log("beating...");
         count++;
+
         setTimeout(getData, rate);
       }
 
@@ -715,7 +720,12 @@
 
         console.log(winCurrent);
 
-        marker.position = { lat: winCurrent.lat, lng: winCurrent.lng };
+        if (winCurrent.datatype === 3) {
+          console.log("off the reservation!", 0 - winCurrent.lng);
+          marker.position = { lat: winCurrent.lat, lng: 0 - winCurrent.lng };
+        } else {
+          marker.position = { lat: winCurrent.lat, lng: winCurrent.lng };
+        }
       }
     </script>
   </body>
