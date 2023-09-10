@@ -234,6 +234,14 @@
     </div>
   -->
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="clock" viewBox="0 0 16 16">
+        <path
+          d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"
+        />
+        <path
+          d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"
+        />
+      </symbol>
       <symbol id="battery-half" viewBox="0 0 16 16">
         <path d="M2 6h5v4H2V6z" />
         <path
@@ -572,6 +580,10 @@
                     <use xlink:href="#battery-half" />
                   </svg>
                   <span id="battery.win">0</span>%
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#clock" />
+                  </svg>
+                  <span id="lastdate.win">1989</span>
                 </button>
                 <button
                   type="button"
@@ -587,6 +599,10 @@
                     <use xlink:href="#battery-half" />
                   </svg>
                   <span id="battery.ted">0</span>%
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#clock" />
+                  </svg>
+                  <span id="lastdate.ted">1989</span>
                 </button>
                 <button
                   type="button"
@@ -602,6 +618,10 @@
                     <use xlink:href="#battery-half" />
                   </svg>
                   <span id="battery.boz">0</span>%
+                  <svg style="width: 18px; height: 18px; fill: white">
+                    <use xlink:href="#clock" />
+                  </svg>
+                  <span id="lastdate.boz">1989</span>
                 </button>
               </div>
             </div>
@@ -767,6 +787,12 @@
 
         let bat = document.getElementById("battery." + cat);
         bat.innerText = winCurrent.battery;
+
+        let lastdate = document.getElementById("lastdate." + cat);
+        lastdate.innerText =
+          new Date(winCurrent.timep).toLocaleDateString() +
+          " " +
+          new Date(winCurrent.timep).toLocaleTimeString();
       }
     </script>
   </body>
