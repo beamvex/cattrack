@@ -161,6 +161,7 @@
       </symbol>
     </svg>
 
+    <!--
     <div
       class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
     >
@@ -231,7 +232,7 @@
         </li>
       </ul>
     </div>
-
+  -->
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="calendar3" viewBox="0 0 16 16">
         <path
@@ -622,7 +623,14 @@
     </script>
 
     <script>
+      const rate = 10000;
       const mapKey = "";
+
+      const markers = {
+        win: null,
+        ted: null,
+        boz: null,
+      };
 
       // Initialize and add the map
       let map;
@@ -633,9 +641,8 @@
         // Request needed libraries.
         //@ts-ignore
         const { Map } = await google.maps.importLibrary("maps");
-        const { AdvancedMarkerElement } = await google.maps.importLibrary(
-          "marker"
-        );
+        const { AdvancedMarkerElement, PinElement } =
+          await google.maps.importLibrary("marker");
 
         // The map, centered at Uluru
         map = new Map(document.getElementById("map"), {
@@ -644,23 +651,71 @@
           mapId: "DEMO_MAP_ID",
         });
 
+        const winPinGlyph = new PinElement({
+          glyphColor: "green",
+          background: "green",
+        });
+
+        const bozPinGlyph = new PinElement({
+          glyphColor: "red",
+          background: "red",
+        });
+
+        const tedPinGlyph = new PinElement({
+          glyphColor: "blue",
+          background: "blue",
+        });
+
         // The marker, positioned at Uluru
-        const marker = new AdvancedMarkerElement({
+        markers.win = new AdvancedMarkerElement({
           map: map,
           position: position,
-          title: "Uluru",
+          title: "win",
+          content: winPinGlyph.element,
         });
+        markers.ted = new AdvancedMarkerElement({
+          map: map,
+          position: position,
+          title: "ted",
+          content: tedPinGlyph.element,
+        });
+
+        markers.boz = new AdvancedMarkerElement({
+          map: map,
+          position: position,
+          title: "boz",
+          content: bozPinGlyph.element,
+        });
+
+        const myTimeout = setTimeout(getData, rate);
+
+        await getCatsData();
       }
 
       initMap();
 
-      const myTimeout = setTimeout(myGreeting, 1000);
       let count = 0;
 
-      function myGreeting() {
-        document.getElementById("demo").innerHTML = "#" + count;
+      function getData() {
+        console.log("beating...", count);
         count++;
-        setTimeout(myGreeting, 1000);
+        setTimeout(getData, rate);
+      }
+
+      async function getCatsData() {
+        await getCatData(markers.win, "win");
+        await getCatData(markers.ted, "ted");
+        await getCatData(markers.boz, "boz");
+      }
+
+      async function getCatData(marker, cat) {
+        const response = await fetch("/cat/" + cat + "/response");
+        const winData = await response.json();
+        const winCurrent = winData[0].data[0];
+
+        console.log(winCurrent);
+
+        marker.position = { lat: winCurrent.lat, lng: winCurrent.lng };
       }
     </script>
   </body>
