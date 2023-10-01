@@ -1,18 +1,45 @@
 package com.beamvex.cattrack.elastic;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.elasticsearch.annotations.Query;
-import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
-import org.springframework.stereotype.Repository;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 import com.beamvex.cattrack.redis.model.ubeequee.CatTrackResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.PostConstruct;
 
-@Repository
-public interface CatTrackRepository extends ElasticsearchRepository<CatTrackResponse, String> {
+@Service
+public class CatTrackRepository {
 
-  @Query("{\"bool\": {\"must\": [{\"range\": {\"data.timep\": { \"gte\" : 10, \"lte\" : ?0 }}}]}}")
-  Page<CatTrackResponse> findByTimestamp(Long timestamp, Pageable pageable);
+  Logger logger = LoggerFactory.getLogger(getClass());
 
-  @Query("{\"bool\": {\"must\": [{\"match\": {\"data.did\": \"?0\"}}]}}")
-  Page<CatTrackResponse> findByCat(Long timestamp, Pageable pageable);
+  @Value("${datadir}")
+  private String datadir;
+
+  private File dir;
+
+  @PostConstruct
+  public void init() {
+    logger.info("Starting Data Repo...");
+
+    dir = new File(datadir);
+
+    dir.mkdirs();
+  }
+
+  public List<CatTrackResponse> findByTimestamp(Long timestamp) {
+    return new ArrayList<CatTrackResponse>();
+  }
+
+  public List<CatTrackResponse> findByCat(Long cat) {
+    return new ArrayList<CatTrackResponse>();
+  }
+
+  public void save(CatTrackResponse cattrack) {
+    ObjectMapper om = new ObjectMapper();
+    om.findAndRegisterModules();
+  }
 }

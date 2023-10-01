@@ -1,9 +1,5 @@
 package com.beamvex.cattrack.redis.model.ubeequee;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.elasticsearch.annotations.Document;
-
-@Document(indexName = "cattrack")
 public class CatTrackResponse {
 
   // import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
@@ -13,7 +9,7 @@ public class CatTrackResponse {
    * Root.class);
    */
 
-  @Id private String id;
+  private String id;
   public Datum data[];
   public String message;
   public int status;

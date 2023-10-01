@@ -1,16 +1,13 @@
 package com.beamvex.cattrack.redis.model;
 
 import java.io.Serializable;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.elasticsearch.annotations.Document;
 
-@Document(indexName = "flows")
 public class Flow implements Serializable {
 
   /** */
   private static final long serialVersionUID = 7512773021726870850L;
 
-  @Id private String id;
+  private String id;
   private boolean intercepted;
   private Object is_replay;
   private String type;

@@ -1,10 +1,9 @@
 package com.beamvex.cattrack.services;
 
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.beamvex.cattrack.elastic.CatTrackRepository;
 import com.beamvex.cattrack.redis.model.ubeequee.CatTrackResponse;
@@ -22,8 +21,6 @@ public class DatabaseHousekeepingService {
 
   public void housekeepingJob() {
 
-    Pageable pageable = null;
-
     long now = System.currentTimeMillis();
 
     now -= 86400000l;
@@ -31,8 +28,8 @@ public class DatabaseHousekeepingService {
 
     logger.info("Request older than {}", now);
 
-    Page<CatTrackResponse> result = catTrackRepository.findByTimestamp(now, pageable);
+    List<CatTrackResponse> result = catTrackRepository.findByTimestamp(now);
 
-    logger.info("{}", result.getSize());
+    logger.info("{}", result.size());
   }
 }
