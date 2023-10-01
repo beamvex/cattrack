@@ -1,8 +1,11 @@
 package com.beamvex.cattrack.elastic;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -41,5 +44,14 @@ public class CatTrackRepository {
   public void save(CatTrackResponse cattrack) {
     ObjectMapper om = new ObjectMapper();
     om.findAndRegisterModules();
+
+    File saveData = new File(dir, cattrack.getId());
+
+    try {
+      FileUtils.write(saveData, om.writeValueAsString(cattrack), StandardCharsets.UTF_8);
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
   }
 }
