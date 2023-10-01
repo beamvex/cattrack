@@ -4,13 +4,16 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import com.beamvex.cattrack.redis.model.ubeequee.CatTrackResponse;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 
@@ -19,18 +22,45 @@ public class CatTrackRepository {
 
   Logger logger = LoggerFactory.getLogger(getClass());
 
+  private Map<String, CatTrackResponse> responseCache = new HashMap<String, CatTrackResponse>();
+
   @Value("${datadir}")
   private String datadir;
 
   private File dir;
 
+  private ObjectMapper om;
+
   @PostConstruct
   public void init() {
     logger.info("Starting Data Repo...");
 
+    om = new ObjectMapper();
+    om.findAndRegisterModules();
+
     dir = new File(datadir);
 
     dir.mkdirs();
+
+    File[] dataFiles = dir.listFiles();
+
+    for (File dataFile : dataFiles) {
+      String dataStr = null;
+      try {
+        dataStr = FileUtils.readFileToString(dataFile, StandardCharsets.UTF_8);
+      } catch (IOException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      CatTrackResponse response = null;
+      try {
+        response = om.readValue(dataStr, CatTrackResponse.class);
+      } catch (JsonProcessingException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+      responseCache.put(response.getId(), response);
+    }
   }
 
   public List<CatTrackResponse> findByTimestamp(Long timestamp) {
@@ -41,14 +71,14 @@ public class CatTrackRepository {
     return new ArrayList<CatTrackResponse>();
   }
 
-  public void save(CatTrackResponse cattrack) {
-    ObjectMapper om = new ObjectMapper();
-    om.findAndRegisterModules();
+  public void save(CatTrackResponse response) {
 
-    File saveData = new File(dir, cattrack.getId());
+    responseCache.put(response.getId(), response);
+
+    File saveData = new File(dir, response.getId());
 
     try {
-      FileUtils.write(saveData, om.writeValueAsString(cattrack), StandardCharsets.UTF_8);
+      FileUtils.write(saveData, om.writeValueAsString(response), StandardCharsets.UTF_8);
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
