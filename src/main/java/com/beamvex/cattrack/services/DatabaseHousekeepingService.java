@@ -30,6 +30,10 @@ public class DatabaseHousekeepingService {
 
     List<CatTrackResponse> result = catTrackRepository.findByTimestamp(now);
 
+    for (CatTrackResponse res : result) {
+      catTrackRepository.delete(res);
+    }
+
     logger.info("{}", result.size());
   }
 }

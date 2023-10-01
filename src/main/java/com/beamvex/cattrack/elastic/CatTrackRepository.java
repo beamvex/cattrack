@@ -83,10 +83,18 @@ public class CatTrackRepository {
 
     for (Entry<String, CatTrackResponse> entry : responseCache.entrySet()) {
       CatTrackResponse response = entry.getValue();
-      if (response.getData()[0].getDid().equals(cat)) {
+      if (response.getData()[0].getDid().equals(String.valueOf(cat))) {
         result.add(response);
       }
     }
+
+    result.sort(
+        (CatTrackResponse o1, CatTrackResponse o2) -> {
+          Long t1 = o1.getData()[0].getTimep();
+          Long t2 = o2.getData()[0].getTimep();
+
+          return t2.compareTo(t1);
+        });
 
     return result;
   }
@@ -103,5 +111,14 @@ public class CatTrackRepository {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+  }
+
+  public void delete(CatTrackResponse response) {
+
+    responseCache.remove(response.getId());
+
+    File deleteData = new File(dir, response.getId());
+
+    deleteData.delete();
   }
 }
