@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -64,11 +65,30 @@ public class CatTrackRepository {
   }
 
   public List<CatTrackResponse> findByTimestamp(Long timestamp) {
-    return new ArrayList<CatTrackResponse>();
+    List<CatTrackResponse> result = new ArrayList<CatTrackResponse>();
+
+    for (Entry<String, CatTrackResponse> entry : responseCache.entrySet()) {
+      CatTrackResponse response = entry.getValue();
+      if (response.getData()[0].getTimep() < timestamp) {
+        result.add(response);
+      }
+    }
+
+    return result;
   }
 
   public List<CatTrackResponse> findByCat(Long cat) {
-    return new ArrayList<CatTrackResponse>();
+
+    List<CatTrackResponse> result = new ArrayList<CatTrackResponse>();
+
+    for (Entry<String, CatTrackResponse> entry : responseCache.entrySet()) {
+      CatTrackResponse response = entry.getValue();
+      if (response.getData()[0].getDid().equals(cat)) {
+        result.add(response);
+      }
+    }
+
+    return result;
   }
 
   public void save(CatTrackResponse response) {
